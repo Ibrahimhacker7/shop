@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fantasy Shop - متجر التحف السحرية</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Tajawal:wght@400;500;700&family=Fauna+One&display=swap" rel="stylesheet">
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --dark-purple: #1a052b;
+            --deep-purple: #2d0a4d;
+            --glow-blue: #00f7ff;
+            --gold: #ffd700;
+            --light-gold: #ffec80;
+            --black: #0a0a0a;
+            --white: #f0f0f0;
+        }
+        
+        body {
+            font-family: 'Fauna One', serif;
+            background-color: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6, .navbar-brand {
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+        }
+        
+        .arabic-text {
+            font-family: 'Tajawal', sans-serif;
+            direction: rtl;
+        }
+        
+        /* Navbar Styles */
+        .navbar {
+            background: linear-gradient(135deg, var(--dark-purple) 0%, var(--black) 100%);
+            box-shadow: 0 4px 30px rgba(0, 247, 255, 0.1);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            background: rgba(26, 5, 43, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-size: 1.8rem;
+            color: var(--gold) !important;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .nav-link {
+            color: var(--white) !important;
+            margin: 0 10px;
+            font-size: 1.1rem;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--glow-blue) !important;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--glow-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--glow-blue);
+            color: var(--black);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        /* Search Bar */
+        .search-container {
+            position: relative;
+            margin-right: 15px;
+        }
+        
+        .search-input {
+            background: rgba(45, 10, 77, 0.7);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 20px;
+            width: 200px;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            width: 250px;
+            outline: none;
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.3);
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(145deg, rgba(45, 10, 77, 0.95), rgba(26, 5, 43, 0.98));
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            border-radius: 0 0 10px 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+        }
+        
+        .search-item {
+            padding: 10px;
+            border-bottom: 1px solid rgba(0, 247, 255, 0.1);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .search-item:hover {
+            background: rgba(0, 247, 255, 0.1);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(26, 5, 43, 0.8)), 
+                        url('https://images.unsplash.com/photo-1518709766631-a6a7f45921c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path fill="rgba(0, 247, 255, 0.05)" d="M0,0 L100,0 L100,100 L0,100 Z" /><circle cx="20" cy="30" r="0.5" fill="rgba(255, 255, 255, 0.8)"/><circle cx="50" cy="20" r="0.3" fill="rgba(255, 255, 255, 0.8)"/><circle cx="80" cy="40" r="0.7" fill="rgba(255, 255, 255, 0.8)"/><circle cx="10" cy="70" r="0.4" fill="rgba(255, 255, 255, 0.8)"/><circle cx="40" cy="80" r="0.6" fill="rgba(255, 255, 255, 0.8)"/><circle cx="70" cy="60" r="0.5" fill="rgba(255, 255, 255, 0.8)"/><circle cx="90" cy="90" r="0.8" fill="rgba(255, 255, 255, 0.8)"/></svg>');
+            animation: twinkle 8s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .hero-content {
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.7);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 215, 0, 0.7); }
+            to { text-shadow: 0 0 20px rgba(255, 215, 0, 0.9), 0 0 30px rgba(255, 215, 0, 0.5); }
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .btn-magic {
+            background: linear-gradient(45deg, var(--gold), var(--light-gold));
+            color: var(--black);
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-magic:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+            color: var(--black);
+        }
+        
+        .btn-magic::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+        }
+        
+        .btn-magic:hover::before {
+            left: 100%;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--gold);
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--gold), var(--glow-blue));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 100px 0;
+            background: linear-gradient(var(--black), var(--dark-purple));
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, rgba(45, 10, 77, 0.7), rgba(26, 5, 43, 0.9));
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 247, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 247, 255, 0.2);
+            border: 1px solid rgba(0, 247, 255, 0.3);
+        }
+        
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 247, 255, 0.05), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .product-card:hover::before {
+            opacity: 1;
+        }
+        
+        .product-img {
+            height: 200px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .product-card:hover .product-img img {
+            transform: scale(1.1);
+        }
+        
+        .product-body {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 1.4rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+        
+        .product-price {
+            font-size: 1.3rem;
+            color: var(--glow-blue);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .product-description {
+            color: #ccc;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .btn-add-to-cart {
+            background: linear-gradient(45deg, var(--deep-purple), var(--dark-purple));
+            color: var(--glow-blue);
+            border: 1px solid var(--glow-blue);
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            width: 100%;
+            font-weight: bold;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-add-to-cart:hover {
+            background: linear-gradient(45deg, var(--glow-blue), var(--deep-purple));
+            color: var(--black);
+            box-shadow: 0 0 15px rgba(0, 247, 255, 0.5);
+        }
+        
+        .btn-add-to-cart::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(0, 247, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        
+        .btn-add-to-cart:hover::after {
+            left: 100%;
+            opacity: 1;
+        }
+        
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background: linear-gradient(var(--dark-purple), var(--black));
+        }
+        
+        .about-img {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-img::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, rgba(255,215,0,0) 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .about-img:hover::after {
+            opacity: 1;
+        }
+        
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .about-content h3 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .about-content p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+        
+        /* Developer Section */
+        .developer {
+            background: linear-gradient(var(--black), var(--deep-purple));
+            padding: 100px 0;
+        }
+        
+        .developer-img {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+        
+        .developer-img img {
+            width: 100%;
+            height: auto;
+            transition: transform 0.5s ease;
+        }
+        
+        .developer-img:hover img {
+            transform: scale(1.05);
+        }
+        
+        .img-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .developer-img:hover .img-overlay {
+            opacity: 1;
+        }
+        
+        .skill, .contact-info a {
+            background: rgba(0, 247, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--glow-blue);
+            transition: all 0.3s ease;
+        }
+        
+        .skill:hover, .contact-info a:hover {
+            background: rgba(0, 247, 255, 0.3) !important;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 247, 255, 0.2);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background: linear-gradient(var(--black), var(--dark-purple));
+        }
+        
+        .contact-form {
+            background: linear-gradient(145deg, rgba(45, 10, 77, 0.7), rgba(26, 5, 43, 0.9));
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 247, 255, 0.1);
+        }
+        
+        .form-control {
+            background-color: rgba(10, 10, 10, 0.5);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            color: var(--white);
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            background-color: rgba(10, 10, 10, 0.7);
+            border: 1px solid var(--glow-blue);
+            box-shadow: 0 0 10px rgba(0, 247, 255, 0.2);
+            color: var(--white);
+        }
+        
+        .form-control::placeholder {
+            color: #aaa;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(45deg, var(--gold), var(--light-gold));
+            color: var(--black);
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            background: linear-gradient(45deg, var(--light-gold), var(--gold));
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Footer */
+        .footer {
+            background: linear-gradient(var(--dark-purple), #0a0414);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-about p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background: var(--glow-blue);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+        
+        .footer-links h4 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 15px;
+        }
+        
+        .footer-links a::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--glow-blue);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--glow-blue);
+            padding-left: 20px;
+        }
+        
+        .footer-links a:hover::before {
+            opacity: 1;
+            left: 0;
+        }
+        
+        .newsletter h4 {
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .newsletter p {
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            background: rgba(10, 10, 10, 0.5);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            color: var(--white);
+            padding: 10px 15px;
+            border-radius: 30px 0 0 30px;
+            outline: none;
+        }
+        
+        .newsletter-btn {
+            background: linear-gradient(45deg, var(--gold), var(--light-gold));
+            color: var(--black);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 0 30px 30px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-btn:hover {
+            background: linear-gradient(45deg, var(--light-gold), var(--gold));
+        }
+        
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 247, 255, 0.1);
+            text-align: center;
+            color: #777;
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, var(--gold), var(--light-gold));
+            color: var(--black);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.6);
+        }
+        
+        /* Cart Dropdown */
+        .cart-dropdown {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            width: 350px;
+            background: linear-gradient(145deg, rgba(45, 10, 77, 0.95), rgba(26, 5, 43, 0.98));
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 247, 255, 0.1);
+        }
+        
+        .cart-item-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        
+        .cart-item-title {
+            color: var(--white);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: var(--glow-blue);
+            font-size: 0.8rem;
+        }
+        
+        .cart-item-remove {
+            color: #ff6b6b;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .payment-method {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 247, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-method:hover {
+            background: rgba(0, 247, 255, 0.3);
+        }
+        
+        .payment-method i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        /* Modal Styles */
+        .modal-content {
+            background: linear-gradient(145deg, rgba(45, 10, 77, 0.95), rgba(26, 5, 43, 0.98));
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            color: var(--white);
+        }
+        
+        .modal-header {
+            border-bottom: 1px solid rgba(0, 247, 255, 0.1);
+        }
+        
+        .modal-title {
+            color: var(--gold);
+        }
+        
+        .btn-close {
+            filter: invert(1);
+        }
+        
+        .modal-product-img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(0, 247, 255, 0.2);
+        }
+        
+        .modal-product-price {
+            font-size: 1.5rem;
+            color: var(--glow-blue);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        /* Shipping Animation */
+        @keyframes drive {
+            0% { left: -50px; }
+            100% { left: calc(100% + 50px); }
+        }
+        
+        /* Navigation Indicator */
+        .nav-indicator {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 998;
+        }
+        
+        .indicator-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(0, 247, 255, 0.3);
+            border: 1px solid var(--glow-blue);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator-dot.active {
+            background: var(--glow-blue);
+            transform: scale(1.2);
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 991.98px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .nav-indicator {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 767.98px) {
+            .hero {
+                height: 80vh;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+            
+            .contact-form {
+                padding: 30px;
+            }
+            
+            .cart-dropdown {
+                width: 300px;
+                right: -50px;
+            }
+        }
+        
+        @media (max-width: 575.98px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-input {
+                border-radius: 30px;
+                margin-bottom: 10px;
+            }
+            
+            .newsletter-btn {
+                border-radius: 30px;
+            }
+            
+            .cart-dropdown {
+                width: 280px;
+                right: -80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Indicator -->
+    <div class="nav-indicator">
+        <div class="indicator-dot" data-section="home"></div>
+        <div class="indicator-dot" data-section="developer"></div>
+        <div class="indicator-dot" data-section="products"></div>
+        <div class="indicator-dot" data-section="about"></div>
+        <div class="indicator-dot" data-section="contact"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Fantasy Shop</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <div class="search-container">
+                            <input type="text" class="search-input" placeholder="Search products..." id="searchInput">
+                            <div class="search-results" id="searchResults"></div>
+                        </div>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#developer">About Developer</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link position-relative" href="#" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                        <div class="cart-dropdown" id="cartDropdown">
+                            <h5 style="color: var(--gold); margin-bottom: 15px; border-bottom: 1px solid rgba(0, 247, 255, 0.2); padding-bottom: 10px;">سلة التسوق</h5>
+                            <div class="cart-items" id="cartItems" style="max-height: 300px; overflow-y: auto;">
+                                <p class="text-center" id="emptyCartMsg" style="color: #aaa;">السلة فارغة</p>
+                            </div>
+                            <div class="cart-total" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(0, 247, 255, 0.2);">
+                                <div class="d-flex justify-content-between mb-3">
+                                    <span style="color: var(--white);">المجموع:</span>
+                                    <span style="color: var(--glow-blue); font-weight: bold;" id="cartTotal">$0.00</span>
+                                </div>
+                                <div class="payment-methods">
+                                    <div class="payment-method" data-method="vodafone">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <span>Vodafone Cash</span>
+                                    </div>
+                                    <div class="payment-method" data-method="visa">
+                                        <i class="fab fa-cc-visa"></i>
+                                        <span>Visa</span>
+                                    </div>
+                                    <div class="payment-method" data-method="mastercard">
+                                        <i class="fab fa-cc-mastercard"></i>
+                                        <span>Mastercard</span>
+                                    </div>
+                                    <div class="payment-method" data-method="installment">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span>تقسيط</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-magic w-100" id="checkoutBtn">اتمام الشراء</button>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+                <h1>Enchanted Artifacts & Magical Items</h1>
+                <p>Discover the finest collection of wands, potions, spellbooks, and mystical artifacts from across the realms. Each item is carefully crafted by master enchanters to bring magic into your life.</p>
+                <a href="#products" class="btn btn-magic">Explore Collection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Section -->
+    <section class="developer" id="developer">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>About Developer</h2>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-4" data-aos="fade-right">
+                    <div class="developer-img">
+                        <img src="https://i.imgur.com/4pJgbe2.jpeg" alt="Ibrahim Salah">
+                        <div class="img-overlay">
+                            <h3 style="color: var(--gold);">CYS / Ibrahim Salah</h3>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8" data-aos="fade-left">
+                    <div class="developer-content">
+                        <h3 style="color: var(--gold); margin-bottom: 20px;">Ibrahim Salah - Cybersecurity Student</h3>
+                        <p class="arabic-text" style="margin-bottom: 15px; font-size: 1.3rem; line-height: 1.8; font-weight: 500; color: #f0f0f0;">
+                            <span style="font-size: 1.4rem; color: var(--glow-blue); font-weight: bold;">بدأت رحلتي في عالم البرمجة والأمن السيبراني</span> بعد تعرض حسابي على الفيسبوك للاختراق. هذه الحادثة أشعلت شغفي لتعلم كيفية حماية الأنظمة والشبكات، مما قادني لدراسة الأمن السيبراني بشكل متخصص. بدأت بتعلم لغات البرمجة المختلفة وتطوير مهاراتي في مجال الحماية الإلكترونية.
+                        </p>
+                        <p class="arabic-text" style="margin-bottom: 15px; font-size: 1.3rem; line-height: 1.8; font-weight: 500; color: #f0f0f0;">
+                            اليوم، كطالب في مجال الأمن السيبراني، أركز على تطوير حلول أمنية مبتكرة وتعلم أحدث التقنيات في مجال الحماية من الاختراقات. هدفي هو المساهمة في جعل الإنترنت مكاناً أكثر أماناً للجميع.
+                        </p>
+                        
+                        <h4 style="color: var(--glow-blue); margin: 20px 0 15px;">المهارات التقنية</h4>
+                        <div class="skills" style="display: flex; flex-wrap: wrap; gap: 15px; margin-bottom: 20px;">
+                            <div class="skill" style="display: flex; align-items: center; gap: 8px;">
+                                <i class="fab fa-python" style="color: #3776AB;"></i>
+                                <span>Python</span>
+                            </div>
+                            <div class="skill" style="display: flex; align-items: center; gap: 8px;">
+                                <i class="fab fa-js" style="color: #F7DF1E;"></i>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="skill" style="display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-shield-alt" style="color: #4CAF50;"></i>
+                                <span>Cybersecurity</span>
+                            </div>
+                            <div class="skill" style="display: flex; align-items: center; gap: 8px;">
+                                <i class="fab fa-html5" style="color: #E34F26;"></i>
+                                <span>HTML/CSS</span>
+                            </div>
+                            <div class="skill" style="display: flex; align-items: center; gap: 8px;">
+                                <i class="fab fa-linux" style="color: #FCC624;"></i>
+                                <span>Linux</span>
+                            </div>
+                        </div>
+                        
+                        <h4 style="color: var(--glow-blue); margin: 20px 0 15px;">معلومات التواصل</h4>
+                        <div class="contact-info" style="display: flex; flex-wrap: wrap; gap: 15px;">
+                            <a href="https://www.facebook.com/share/1BeJg8B4xn/" target="_blank" style="color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                                <i class="fab fa-facebook-f" style="color: #1877F2;"></i>
+                                <span>Facebook</span>
+                            </a>
+                            <a href="https://www.instagram.com/ibrahim_ssalah?igsh=aTg1aXRmODZtdWdt" target="_blank" style="color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                                <i class="fab fa-instagram" style="color: #E4405F;"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://tiktok.com/@ibrahim_ssalah" target="_blank" style="color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                                <i class="fab fa-tiktok"></i>
+                                <span>TikTok</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/ethical-hacker-33a38835b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app" target="_blank" style="color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                                <i class="fab fa-linkedin-in" style="color: #0A66C2;"></i>
+                                <span>LinkedIn</span>
+                            </a>
+                            <div style="color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                                <i class="fab fa-whatsapp" style="color: #25D366;"></i>
+                                <span>01112472715</span>
+                            </div>
+                            <div style="color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-envelope" style="color: #D44638;"></i>
+                                <span>ibrahimsalahfyzia@gmail.com</span>
+                            </div>
+                            <div style="color: var(--white); text-decoration: none; display: flex; align-items: center; gap: 8px;">
+                                <i class="fas fa-map-marker-alt" style="color: #34B7F1;"></i>
+                                <span>ميت غمر - دقهلية - مصر</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Magical Collection</h2>
+            </div>
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80" alt="Elder Wand">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-title">Elder Wand</h5>
+                            <p class="product-description">The most powerful wand ever created, said to be unbeatable in duels when wielded by a skilled wizard.</p>
+                            <div class="product-price">$1,299.99</div>
+                            <button class="btn btn-add-to-cart" data-bs-toggle="modal" data-bs-target="#productModal" data-id="1" data-name="Elder Wand" data-price="1299.99" data-img="https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80" data-desc="The most powerful wand ever created, said to be unbeatable in duels when wielded by a skilled wizard. Crafted from elder wood with a core of Thestral tail hair.">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80" alt="Potion of Invisibility">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-title">Potion of Invisibility</h5>
+                            <p class="product-description">Brewed from rare ingredients, this potion grants complete invisibility for up to 3 hours.</p>
+                            <div class="product-price">$349.99</div>
+                            <button class="btn btn-add-to-cart" data-bs-toggle="modal" data-bs-target="#productModal" data-id="2" data-name="Potion of Invisibility" data-price="349.99" data-img="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80" data-desc="Brewed from rare ingredients including Demiguise hair and moonstone, this potion grants complete invisibility for up to 3 hours. Effects may vary based on user's magical aptitude.">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80" alt="Grimoire of Ancient Spells">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-title">Grimoire of Ancient Spells</h5>
+                            <p class="product-description">A leather-bound tome containing forgotten spells from the first age of magic.</p>
+                            <div class="product-price">$599.99</div>
+                            <button class="btn btn-add-to-cart" data-bs-toggle="modal" data-bs-target="#productModal" data-id="3" data-name="Grimoire of Ancient Spells" data-price="599.99" data-img="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80" data-desc="A leather-bound tome containing forgotten spells from the first age of magic. Includes protective enchantments to prevent unauthorized reading. Written in Elder Futhark runes with translation guide included.">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2098&q=80" alt="Crystal Ball of Divination">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-title">Crystal Ball of Divination</h5>
+                            <p class="product-description">Perfect for scrying and fortune telling, this crystal ball enhances psychic abilities.</p>
+                            <div class="product-price">$459.99</div>
+                            <button class="btn btn-add-to-cart" data-bs-toggle="modal" data-bs-target="#productModal" data-id="4" data-name="Crystal Ball of Divination" data-price="459.99" data-img="https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2098&q=80" data-desc="Perfect for scrying and fortune telling, this crystal ball enhances psychic abilities. Crafted from pure quartz mined from the Mountains of Madness. Comes with velvet stand and protective carrying case.">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 5 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" alt="Amulet of Protection">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-title">Amulet of Protection</h5>
+                            <p class="product-description">Wards against dark magic and malevolent spirits. Crafted by elven enchanters.</p>
+                            <div class="product-price">$279.99</div>
+                            <button class="btn btn-add-to-cart" data-bs-toggle="modal" data-bs-target="#productModal" data-id="5" data-name="Amulet of Protection" data-price="279.99" data-img="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80" data-desc="Wards against dark magic and malevolent spirits. Crafted by elven enchanters using mithril and enchanted sapphires. Provides protection up to level 7 curses. Must be recharged under full moon every 3 months.">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 6 -->
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Flying Broomstick">
+                        </div>
+                        <div class="product-body">
+                            <h5 class="product-title">Flying Broomstick</h5>
+                            <p class="product-description">Premium racing broom with unicorn hair core. Reaches speeds up to 150 mph.</p>
+                            <div class="product-price">$899.99</div>
+                            <button class="btn btn-add-to-cart" data-bs-toggle="modal" data-bs-target="#productModal" data-id="6" data-name="Flying Broomstick" data-price="899.99" data-img="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" data-desc="Premium racing broom with unicorn hair core. Reaches speeds up to 150 mph. Features anti-jinx charms, cushioning charm for comfort, and auto-balancing for beginners. Made from polished ash wood with leather grip.">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Our Story</h2>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-img">
+                        <img src="https://i.imgur.com/4pJgbe2.jpeg" alt="Ibrahim Salah">
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="about-content">
+                        <h3>Enchanting the World Since 1432</h3>
+                        <p>Founded by the legendary enchanter Eldrin the Wise, Fantasy Shop has been providing quality magical items to wizards, witches, and magical creatures for nearly six centuries.</p>
+                        <p>Our master craftsmen combine ancient techniques with modern magical innovations to create artifacts of unparalleled quality and power.</p>
+                        <p>Every item in our collection is ethically sourced and crafted with the highest standards of magical safety. We personally test each product to ensure it meets our exacting specifications.</p>
+                        <p>Whether you're a practicing wizard, a magical scholar, or simply a collector of rare artifacts, you'll find exactly what you need in our enchanted emporium.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title" data-aos="fade-up">
+                <h2>Contact Us</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <input type="text" class="form-control" id="name" placeholder="Your Name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <input type="email" class="form-control" id="email" placeholder="Your Email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" id="subject" placeholder="Subject">
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" id="message" rows="5" placeholder="Your Message" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-submit">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                    <div class="footer-about">
+                        <a href="#" class="footer-logo">Fantasy Shop</a>
+                        <p>Your premier destination for magical artifacts, enchanted items, and mystical curiosities from across the realms.</p>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="100">
+                    <div class="footer-links">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#developer">About Developer</a></li>
+                            <li><a href="#products">Products</a></li>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="footer-links">
+                        <h4>Categories</h4>
+                        <ul>
+                            <li><a href="#">Wands</a></li>
+                            <li><a href="#">Potions</a></li>
+                            <li><a href="#">Spellbooks</a></li>
+                            <li><a href="#">Amulets</a></li>
+                            <li><a href="#">Artifacts</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="newsletter">
+                        <h4>Newsletter</h4>
+                        <p>Subscribe to our newsletter for updates on new arrivals, special offers, and magical tips.</p>
+                        <form class="newsletter-form">
+                            <input type="email" class="newsletter-input" placeholder="Your Email">
+                            <button type="submit" class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Fantasy Shop. All Rights Reserved. | Designed with magic by <a href="#" style="color: var(--glow-blue);">Ibrahim Salah</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="productModalLabel">Product Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="" alt="Product Image" class="img-fluid modal-product-img" id="modalProductImg">
+                        </div>
+                        <div class="col-md-6">
+                            <h3 id="modalProductName"></h3>
+                            <div class="modal-product-price" id="modalProductPrice"></div>
+                            <p id="modalProductDesc"></p>
+                            <div class="d-flex align-items-center mb-3">
+                                <div class="input-group" style="max-width: 120px;">
+                                    <button class="btn btn-outline-secondary" type="button" id="decrementQty">-</button>
+                                    <input type="text" class="form-control text-center" value="1" id="productQty">
+                                    <button class="btn btn-outline-secondary" type="button" id="incrementQty">+</button>
+                                </div>
+                                <button class="btn btn-add-to-cart ms-3" id="modalAddToCart">Add to Cart</button>
+                            </div>
+                            <div class="alert alert-success d-none" id="addedToCartAlert">
+                                Item added to cart successfully!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: linear-gradient(145deg, rgba(45, 10, 77, 0.95), rgba(26, 5, 43, 0.98)); border: 1px solid rgba(0, 247, 255, 0.2);">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="checkoutModalLabel" style="color: var(--gold);">إتمام عملية الشراء</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="checkoutForm">
+                        <div class="mb-3">
+                            <label for="customerName" class="form-label" style="color: var(--white);">الاسم بالكامل</label>
+                            <input type="text" class="form-control" id="customerName" required style="background-color: rgba(10, 10, 10, 0.5); border: 1px solid rgba(0, 247, 255, 0.2); color: var(--white);">
+                        </div>
+                        <div class="mb-3">
+                            <label for="customerEmail" class="form-label" style="color: var(--white);">البريد الإلكتروني</label>
+                            <input type="email" class="form-control" id="customerEmail" required style="background-color: rgba(10, 10, 10, 0.5); border: 1px solid rgba(0, 247, 255, 0.2); color: var(--white);">
+                        </div>
+                        <div class="mb-3">
+                            <label for="customerPhone" class="form-label" style="color: var(--white);">رقم الهاتف</label>
+                            <input type="tel" class="form-control" id="customerPhone" required style="background-color: rgba(10, 10, 10, 0.5); border: 1px solid rgba(0, 247, 255, 0.2); color: var(--white);">
+                        </div>
+                        <div class="mb-3">
+                            <label for="customerAddress" class="form-label" style="color: var(--white);">العنوان</label>
+                            <textarea class="form-control" id="customerAddress" rows="3" required style="background-color: rgba(10, 10, 10, 0.5); border: 1px solid rgba(0, 247, 255, 0.2); color: var(--white);"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color: var(--white);">طريقة الدفع</label>
+                            <div class="payment-methods">
+                                <div class="payment-method" data-method="vodafone">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <span>Vodafone Cash</span>
+                                </div>
+                                <div class="payment-method" data-method="visa">
+                                    <i class="fab fa-cc-visa"></i>
+                                    <span>Visa</span>
+                                </div>
+                                <div class="payment-method" data-method="mastercard">
+                                    <i class="fab fa-cc-mastercard"></i>
+                                    <span>Mastercard</span>
+                                </div>
+                                <div class="payment-method" data-method="installment">
+                                    <i class="fas fa-credit-card"></i>
+                                    <span>تقسيط</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-magic w-100">تأكيد الطلب</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal fade" id="orderConfirmationModal" tabindex="-1" aria-labelledby="orderConfirmationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: linear-gradient(145deg, rgba(45, 10, 77, 0.95), rgba(26, 5, 43, 0.98)); border: 1px solid rgba(0, 247, 255, 0.2);">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="orderConfirmationModalLabel" style="color: var(--gold);">شكراً لطلبك!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="confetti-container">
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                        <div class="confetti"></div>
+                    </div>
+                    <i class="fas fa-check-circle" style="font-size: 4rem; color: var(--glow-blue); margin-bottom: 20px; position: relative; z-index: 1;"></i>
+                    <h4 style="color: var(--gold); margin-bottom: 15px; position: relative; z-index: 1;">تم تأكيد طلبك بنجاح!</h4>
+                    <p style="color: var(--white); margin-bottom: 20px; position: relative; z-index: 1;">سيتم تجهيز طلبك وإرساله خلال 24-48 ساعة</p>
+                    <div class="shipping-animation" style="margin: 30px 0; position: relative; height: 60px; z-index: 1;">
+                        <div class="truck" style="position: absolute; left: -50px; animation: drive 4s linear infinite;">
+                            <i class="fas fa-truck" style="font-size: 2.5rem; color: var(--gold);"></i>
+                        </div>
+                        <div class="road" style="position: absolute; bottom: 0; width: 100%; height: 3px; background: var(--glow-blue);"></div>
+                    </div>
+                    <p style="color: var(--white); position: relative; z-index: 1;">سنقوم بإرسال تفاصيل الشحن إلى بريدك الإلكتروني</p>
+                </div>
+                <div class="modal-footer justify-content-center" style="position: relative; z-index: 1;">
+                    <button type="button" class="btn btn-magic" data-bs-dismiss="modal">إغلاق</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Font Awesome JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JS -->
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            // Update navigation indicator
+            updateNavigationIndicator();
+        });
+        
+        // Update navigation indicator
+        function updateNavigationIndicator() {
+            const sections = document.querySelectorAll('section');
+            const dots = document.querySelectorAll('.indicator-dot');
+            
+            sections.forEach((section, index) => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 100 && rect.bottom >= 100) {
+                    dots.forEach(dot => dot.classList.remove('active'));
+                    dots[index].classList.add('active');
+                }
+            });
+        }
+        
+        // Click event for navigation dots
+        document.querySelectorAll('.indicator-dot').forEach(dot => {
+            dot.addEventListener('click', function() {
+                const sectionId = this.getAttribute('data-section');
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    window.scrollTo({
+                        top: section.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Back to top button
+        const backToTopButton = document.querySelector('.back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('active');
+            } else {
+                backToTopButton.classList.remove('active');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Cart functionality
+        let cart = [];
+        const cartCountElement = document.querySelector('.cart-count');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartDropdown = document.getElementById('cartDropdown');
+        
+        function updateCartCount() {
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCountElement.textContent = totalItems;
+        }
+        
+        // Product data for search functionality
+        const products = [
+            {
+                id: 1,
+                name: "Elder Wand",
+                price: 1299.99,
+                img: "https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2076&q=80",
+                desc: "The most powerful wand ever created, said to be unbeatable in duels when wielded by a skilled wizard."
+            },
+            {
+                id: 2,
+                name: "Potion of Invisibility",
+                price: 349.99,
+                img: "https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+                desc: "Brewed from rare ingredients, this potion grants complete invisibility for up to 3 hours."
+            },
+            {
+                id: 3,
+                name: "Grimoire of Ancient Spells",
+                price: 599.99,
+                img: "https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2080&q=80",
+                desc: "A leather-bound tome containing forgotten spells from the first age of magic."
+            },
+            {
+                id: 4,
+                name: "Crystal Ball of Divination",
+                price: 459.99,
+                img: "https://images.unsplash.com/photo-1512820790803-83ca734da794?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2098&q=80",
+                desc: "Perfect for scrying and fortune telling, this crystal ball enhances psychic abilities."
+            },
+            {
+                id: 5,
+                name: "Amulet of Protection",
+                price: 279.99,
+                img: "https://images.unsplash.com/photo-1605000797499-95a51c5269ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80",
+                desc: "Wards against dark magic and malevolent spirits. Crafted by elven enchanters."
+            },
+            {
+                id: 6,
+                name: "Flying Broomstick",
+                price: 899.99,
+                img: "https://images.unsplash.com/photo-1584824486509-112e4181ff6b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80",
+                desc: "Premium racing broom with unicorn hair core. Reaches speeds up to 150 mph."
+            }
+        ];
+        
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            searchResults.innerHTML = '';
+            
+            if (query.length < 2) {
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(query) || 
+                product.desc.toLowerCase().includes(query)
+            );
+            
+            if (filteredProducts.length > 0) {
+                filteredProducts.forEach(product => {
+                    const item = document.createElement('div');
+                    item.className = 'search-item';
+                    item.innerHTML = `
+                        <div style="display: flex; align-items: center;">
+                            <img src="${product.img}" alt="${product.name}" style="width: 40px; height: 40px; object-fit: cover; border-radius: 5px; margin-right: 10px;">
+                            <div>
+                                <div style="font-weight: bold; color: var(--gold);">${product.name}</div>
+                                <div style="font-size: 0.8rem; color: #ccc;">$${product.price.toFixed(2)}</div>
+                            </div>
+                        </div>
+                    `;
+                    item.addEventListener('click', function() {
+                        // Scroll to product
+                        const productElement = document.querySelector(`.btn-add-to-cart[data-id="${product.id}"]`).closest('.col-lg-4');
+                        if (productElement) {
+                            window.scrollTo({
+                                top: productElement.offsetTop - 100,
+                                behavior: 'smooth'
+                            });
+                        }
+                        searchInput.value = '';
+                        searchResults.style.display = 'none';
+                    });
+                    searchResults.appendChild(item);
+                });
+                searchResults.style.display = 'block';
+            } else {
+                const noResults = document.createElement('div');
+                noResults.className = 'search-item';
+                noResults.textContent = 'No products found';
+                searchResults.appendChild(noResults);
+                searchResults.style.display = 'block';
+            }
+        });
+        
+        // Close search results when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target !== searchInput) {
+                searchResults.style.display = 'none';
+            }
+        });
+        
+        // Product modal functionality
+        const productModal = new bootstrap.Modal(document.getElementById('productModal'));
+        const modalProductName = document.getElementById('modalProductName');
+        const modalProductPrice = document.getElementById('modalProductPrice');
+        const modalProductImg = document.getElementById('modalProductImg');
+        const modalProductDesc = document.getElementById('modalProductDesc');
+        const modalAddToCart = document.getElementById('modalAddToCart');
+        const addedToCartAlert = document.getElementById('addedToCartAlert');
+        const productQty = document.getElementById('productQty');
+        const incrementQty = document.getElementById('incrementQty');
+        const decrementQty = document.getElementById('decrementQty');
+        
+        let currentProduct = null;
+        
+        document.querySelectorAll('.btn-add-to-cart[data-bs-toggle="modal"]').forEach(button => {
+            button.addEventListener('click', function() {
+                currentProduct = {
+                    id: this.getAttribute('data-id'),
+                    name: this.getAttribute('data-name'),
+                    price: parseFloat(this.getAttribute('data-price')),
+                    img: this.getAttribute('data-img'),
+                    desc: this.getAttribute('data-desc')
+                };
+                
+                modalProductName.textContent = currentProduct.name;
+                modalProductPrice.textContent = `$${currentProduct.price.toFixed(2)}`;
+                modalProductImg.src = currentProduct.img;
+                modalProductDesc.textContent = currentProduct.desc;
+                productQty.value = 1;
+                addedToCartAlert.classList.add('d-none');
+            });
+        });
+        
+        // Quantity controls
+        incrementQty.addEventListener('click', function() {
+            productQty.value = parseInt(productQty.value) + 1;
+        });
+        
+        decrementQty.addEventListener('click', function() {
+            if (parseInt(productQty.value) > 1) {
+                productQty.value = parseInt(productQty.value) - 1;
+            }
+        });
+        
+        // Add to cart from modal
+        modalAddToCart.addEventListener('click', function() {
+            if (!currentProduct) return;
+            
+            const quantity = parseInt(productQty.value);
+            const existingItemIndex = cart.findIndex(item => item.id === currentProduct.id);
+            
+            if (existingItemIndex >= 0) {
+                cart[existingItemIndex].quantity += quantity;
+            } else {
+                cart.push({
+                    ...currentProduct,
+                    quantity: quantity
+                });
+            }
+            
+            updateCartCount();
+            addedToCartAlert.classList.remove('d-none');
+            
+            // Hide alert after 2 seconds
+            setTimeout(() => {
+                addedToCartAlert.classList.add('d-none');
+            }, 2000);
+            
+            // Update cart dropdown if visible
+            if (cartDropdown.style.display === 'block') {
+                updateCartDropdown();
+            }
+        });
+        
+        // Cart icon click
+        cartIcon.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            cartDropdown.style.display = cartDropdown.style.display === 'block' ? 'none' : 'block';
+            updateCartDropdown();
+        });
+        
+        // Close cart dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!cartDropdown.contains(e.target) && e.target !== cartIcon) {
+                cartDropdown.style.display = 'none';
+            }
+        });
+        
+        // Update cart dropdown content
+        function updateCartDropdown() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const emptyCartMsg = document.getElementById('emptyCartMsg');
+            const cartTotal = document.getElementById('cartTotal');
+            
+            if (cart.length === 0) {
+                emptyCartMsg.style.display = 'block';
+                cartItemsContainer.innerHTML = '';
+            } else {
+                emptyCartMsg.style.display = 'none';
+                let itemsHTML = '';
+                let total = 0;
+                
+                cart.forEach(item => {
+                    total += item.price * item.quantity;
+                    itemsHTML += `
+                        <div class="cart-item">
+                            <img src="${item.img}" alt="${item.name}" class="cart-item-img">
+                            <div class="cart-item-details">
+                                <div class="cart-item-title">${item.name}</div>
+                                <div class="cart-item-price">$${(item.price * item.quantity).toFixed(2)} (${item.quantity}x)</div>
+                            </div>
+                            <button class="cart-item-remove" data-id="${item.id}">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                cartItemsContainer.innerHTML = itemsHTML;
+                cartTotal.textContent = `$${total.toFixed(2)}`;
+                
+                // Add event listeners for remove buttons
+                document.querySelectorAll('.cart-item-remove').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const itemId = this.getAttribute('data-id');
+                        cart = cart.filter(item => item.id !== itemId);
+                        updateCartCount();
+                        updateCartDropdown();
+                    });
+                });
+            }
+        }
+        
+        // Checkout functionality
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const checkoutModal = new bootstrap.Modal(document.getElementById('checkoutModal'));
+        const orderConfirmationModal = new bootstrap.Modal(document.getElementById('orderConfirmationModal'));
+        const checkoutForm = document.getElementById('checkoutForm');
+        
+        checkoutBtn.addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('السلة فارغة، أضف عناصر قبل إتمام الشراء');
+                return;
+            }
+            checkoutModal.show();
+        });
+        
+        // Payment method selection
+        document.querySelectorAll('.payment-method').forEach(method => {
+            method.addEventListener('click', function() {
+                document.querySelectorAll('.payment-method').forEach(m => {
+                    m.style.background = 'rgba(0, 247, 255, 0.1)';
+                });
+                this.style.background = 'rgba(0, 247, 255, 0.3)';
+            });
+        });
+        
+        checkoutForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Here you would normally send the data to a server
+            const orderData = {
+                customer: {
+                    name: document.getElementById('customerName').value,
+                    email: document.getElementById('customerEmail').value,
+                    phone: document.getElementById('customerPhone').value,
+                    address: document.getElementById('customerAddress').value
+                },
+                items: cart,
+                total: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0),
+                paymentMethod: document.querySelector('.payment-method[style*="background: rgba(0, 247, 255, 0.3)"]')?.getAttribute('data-method') || 'unknown'
+            };
+            
+            console.log('Order Data:', orderData); // For debugging
+            
+            // Close modals and reset cart
+            checkoutModal.hide();
+            cart = [];
+            updateCartCount();
+            updateCartDropdown();
+            checkoutForm.reset();
+            
+            // Show confirmation after a short delay
+            setTimeout(() => {
+                orderConfirmationModal.show();
+                
+                // Create confetti effect
+                const confetti = document.querySelectorAll('.confetti');
+                confetti.forEach((el, i) => {
+                    el.style.left = Math.random() * 100 + '%';
+                    el.style.animationDelay = (i * 0.1) + 's';
+                    el.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                });
+            }, 500);
+        });
+        
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will respond to you soon.');
+            this.reset();
+        });
+        
+        // Newsletter form submission
+        const newsletterForms = document.querySelectorAll('.newsletter-form');
+        newsletterForms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const emailInput = this.querySelector('input[type="email"]');
+                alert(`Thank you for subscribing with ${emailInput.value}!`);
+                emailInput.value = '';
+            });
+        });
+        
+        // Initialize navigation indicator
+        updateNavigationIndicator();
+    </script>
+</body>
+</html>
